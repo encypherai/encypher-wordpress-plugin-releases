@@ -3,7 +3,28 @@
 Public GPL plugin distributions for managed hosting, including WordPress VIP.
 The source development repository and its private review records are not mirrored here.
 
-## v2.6.6
+## v2.6.7
+
+- Download: [GitHub release](https://github.com/encypherai/encypher-wordpress-plugin-releases/releases/tag/v2.6.7).
+- Installable artifact: `encypher-provenance-2.6.7-managed.zip`.
+- Checksum sidecar: `encypher-provenance-2.6.7-managed.zip.sha256`.
+- SHA-256: `c4276d3e963f4fef6f34ce9b436cdcdaf2a24015decc0925a793215bc0b7d1e7`.
+- Source: `encypherai/encypher-wordpress-plugin`, merged publication PR #11 commit `0ffeb830c6193f47fce3b194671b2577098428f8`, including the load-once guard from PR #9 and version bump from PR #10.
+- The private source repository's `v2.6.7` tag points to that exact merged commit. This public repository's `v2.6.7` tag points to this handoff record, not to private source history.
+- The managed ZIP contains GPL runtime source and `LICENSE`. Managed mode is enabled, `Update URI` is `false`, and the self-hosted updater, private review records and development tooling are excluded.
+- Both repositories use immutable releases and protected version tags. Existing versions and assets are not replaced.
+
+### Short changelog
+
+- Define `VIP_ENCYPHER_PROVENANCE_LOADED` before other plugin constants or class loading, and return immediately when it is already defined. Site-installed and VIP bundled copies can coexist without declaring the plugin classes twice.
+- Retain the 2.6.6 manifest-v2 configuration, signing and reader verification behavior. Existing credentials and settings are unchanged; no migration is required.
+- Finalize the packaged changelog, upgrade notice and managed release documentation.
+
+Public media checks stay off until an administrator separately enables them.
+
+This is an acceptance-testing handoff. Publication does not establish WordPress VIP acceptance, Integration Center listing or production deployment, and does not update VIP's pinned version automatically. The direct-download update feed and WordPress.org distribution are unchanged.
+
+## Previous release: v2.6.6
 
 - Download: [GitHub release](https://github.com/encypherai/encypher-wordpress-plugin-releases/releases/tag/v2.6.6).
 - Installable artifact: `encypher-provenance-2.6.6-managed.zip`.
@@ -51,7 +72,7 @@ This is an acceptance-testing handoff, not evidence that WordPress VIP acceptanc
 Download the ZIP and sidecar to the same directory, then run:
 
 ```sh
-sha256sum --check encypher-provenance-2.6.6-managed.zip.sha256
+sha256sum --check encypher-provenance-2.6.7-managed.zip.sha256
 ```
 
 ## API key validation
