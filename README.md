@@ -1,9 +1,39 @@
-# Encypher Provenance: managed WordPress releases
+# Encypher Provenance: WordPress downloads
 
-Public GPL plugin distributions for managed hosting, including WordPress VIP.
+Public GPL plugin downloads for Standard WordPress and WordPress VIP / managed deployments.
 The source development repository and its private review records are not mirrored here.
 
-## v2.6.7
+## Choose your download
+
+| Download | Use it when | Latest ZIP | SHA-256 |
+|---|---|---|---|
+| **Standard WordPress** | You install plugins through WordPress Admin: Plugins > Add New > Upload Plugin. | [Download](https://github.com/encypherai/encypher-wordpress-plugin-releases/releases/latest/download/encypher-provenance-wordpress.zip) | [Checksum](https://github.com/encypherai/encypher-wordpress-plugin-releases/releases/latest/download/encypher-provenance-wordpress.zip.sha256) |
+| **WordPress VIP / managed deployments** | Your host deploys reviewed plugin updates through its hosting or Git workflow. | [Download](https://github.com/encypherai/encypher-wordpress-plugin-releases/releases/latest/download/encypher-provenance-managed.zip) | [Checksum](https://github.com/encypherai/encypher-wordpress-plugin-releases/releases/latest/download/encypher-provenance-managed.zip.sha256) |
+
+These permanent links follow the [latest release](https://github.com/encypherai/encypher-wordpress-plugin-releases/releases/latest). Each new release contains both ZIPs and both matching checksum files under the same names. Version-specific releases remain immutable; no moving Git tag is needed.
+
+"Managed" describes the deployment method, not a hosting plan. A managed web host that allows ordinary plugin uploads can use Standard WordPress. The Standard WordPress build retains its existing Encypher updater; the managed build leaves updates to the host. These download links do not change the automatic-update feed or publish the plugin on WordPress.org.
+
+## v2.6.8
+
+- Release: [v2.6.8 downloads and notes](https://github.com/encypherai/encypher-wordpress-plugin-releases/releases/tag/v2.6.8).
+- Source: `encypherai/encypher-wordpress-plugin`, merged PR #12 commit `3876fb514f769b675d76733a184aed5defdc05a1`.
+- The private source tag `v2.6.8` identifies that exact source. The public tag identifies this handoff record, not private development history.
+
+| Build | ZIP SHA-256 | Sidecar SHA-256 |
+|---|---|---|
+| Standard WordPress (`encypher-provenance-wordpress.zip`) | `766b3308683a6375d6e11022bd088674316d28b1d72cd60d7ed030368e0d2454` | `cc3e5202325a48d5d3fd06d50beecf541720f7872d2130675db806c348955bfa` |
+| WordPress VIP / managed deployments (`encypher-provenance-managed.zip`) | `411f69f837c0a52e8c5e4b88d5edd077525d036abaf5f3423fbf979934330dde` | `834dfeeb847988401b5a0ee922c0adf2900a244825aeec42395cb1f67e6cd5f4` |
+
+### Short changelog
+
+- Publish both installation choices with permanent latest-download names and matching checksum sidecars.
+- Prepare both public ZIPs from verified canonical builds without changing archive bytes. The artifact gate repeats the exports and compares both ZIPs and sidecars.
+- Keep runtime logic, dependencies, signing, verification, configuration and updater behavior unchanged from 2.6.7. No migration is required.
+
+Both ZIPs include GPL runtime source and `LICENSE`, without private review records or development tooling. Existing immutable releases remain available. Publication does not establish VIP acceptance, Integration Center listing or production deployment, and does not change VIP's pinned version automatically.
+
+## Previous release: v2.6.7
 
 - Download: [GitHub release](https://github.com/encypherai/encypher-wordpress-plugin-releases/releases/tag/v2.6.7).
 - Installable artifact: `encypher-provenance-2.6.7-managed.zip`.
@@ -69,10 +99,18 @@ This is an acceptance-testing handoff, not evidence that WordPress VIP acceptanc
 
 ## Verifying the download
 
-Download the ZIP and sidecar to the same directory, then run:
+Download your chosen ZIP and its matching checksum file to the same directory. Run the command for that download.
+
+**Standard WordPress**
 
 ```sh
-sha256sum --check encypher-provenance-2.6.7-managed.zip.sha256
+sha256sum --check encypher-provenance-wordpress.zip.sha256
+```
+
+**WordPress VIP / managed deployments**
+
+```sh
+sha256sum --check encypher-provenance-managed.zip.sha256
 ```
 
 ## API key validation
@@ -83,4 +121,6 @@ Managed configuration accepts a nonempty opaque credential up to 4096 bytes, wit
 
 ## Future releases
 
-Each version receives a new immutable tag and release, an installable managed ZIP, a matching SHA-256 sidecar and a short changelog identifying the source revision. Notify WordPress VIP with the release link and changelog. VIP pins the Integration Center version; publishing a GitHub release does not update that pin automatically.
+Every version receives a new immutable source tag and public handoff tag, both Standard WordPress and WordPress VIP / managed-deployment ZIPs, both matching SHA-256 sidecars and a short changelog identifying the source revision. Prepare the four public assets from the source-bound canonical builds with `scripts/prepare-public-release.py`. Keep the stable asset names shown above. Verify all four uploaded assets before publishing the release as latest; do not publish a single-channel release or replace an earlier version's assets.
+
+Notify WordPress VIP when its managed build changes. VIP pins the Integration Center version; publishing a GitHub release does not update that pin automatically. Acceptance, listing and production deployment remain separate.
